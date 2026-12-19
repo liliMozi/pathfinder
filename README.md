@@ -97,7 +97,7 @@ Stuffing every discipline's mental models into a permanent system prompt would b
 
 ## Installation
 
-Pathfinder is pure Markdown with zero runtime dependencies and follows the standard [`SKILL.md`](SKILL.md) directory convention.
+Pathfinder is pure Markdown with zero runtime dependencies and follows the standard [`SKILL.md`](SKILL.md) directory convention. The `scripts/`, `tests/`, and `.github/` directories are optional development tooling for contribution checks; the skill itself needs none of them.
 
 ### Codex, Antigravity, Cursor, OpenCode (`~/.agents/skills`)
 
@@ -154,6 +154,9 @@ pathfinder/
 ├── LICENSE                       # MIT License
 ├── assets/                       # Feathered editorial illustrations
 ├── examples/                     # Live one-shot output showcase (GitHub Pages)
+├── scripts/                      # Optional contributor validator
+├── tests/                        # Optional validator tests
+├── .github/workflows/            # Optional CI for the validator
 └── domains/
     ├── 000-computing-information/
     │   ├── overview.md           # Fallback when no subdomain fits
@@ -169,7 +172,7 @@ Every field guide shares the same four-part skeleton so an agent can absorb a di
 # <Field>
 Domain: <one of the ten main classes>
 Use for: <one line describing the questions this guide serves>
-Related: <folder/name of up to three neighbouring guides for cross-field tasks>
+Related: <folder/name of one to three neighbouring guides for cross-field tasks>
 
 ## Key ideas
 - **Term**: one line on what it means and why it matters.
@@ -202,11 +205,14 @@ Contributions that sharpen existing lines or cover high-demand subdomains are we
 3. **Standard names only.** Use the exact term a practitioner would type into a search box.
 4. **Keep each file near one screen (~350–450 words).** Small enough that loading three files leaves full room for the user's actual task.
 
+Optional contributor check: run `python scripts/validate.py` from the repository root to validate guide structure, `Related:` links, and README counts.
+
 ### Adding a Subdomain
 
 1. Copy the skeleton above into `domains/<folder>/<new-name>.md`.
 2. Add `<new-name>` to that folder's list in [`SKILL.md`](SKILL.md), and reference it in the `Related:` header of up to three neighbouring files.
 3. **Keep the tree to two directory levels.** Split an overgrown file into two sibling subdomains inside the same class folder.
+4. Update the Map table and count literals in both `README.md` and `README.zh-CN.md` to include the new subdomain.
 
 ---
 

@@ -97,7 +97,7 @@
 
 ## 快速安装
 
-Pathfinder 是零运行时依赖的纯 Markdown 仓库，遵循通用 [`SKILL.md`](SKILL.md) 目录规范。
+Pathfinder 是零运行时依赖的纯 Markdown 仓库，遵循通用 [`SKILL.md`](SKILL.md) 目录规范。`scripts/`、`tests/` 与 `.github/` 仅为可选的贡献校验开发工具；技能本身不需要它们。
 
 ### Codex、Antigravity、Cursor、OpenCode（`~/.agents/skills`）
 
@@ -154,6 +154,9 @@ pathfinder/
 ├── LICENSE                       # MIT 开源许可证
 ├── assets/                       # 柔和羽化边缘版画插画
 ├── examples/                     # One-Shot 实测生成网页（GitHub Pages）
+├── scripts/                      # 可选贡献校验脚本
+├── tests/                        # 可选校验测试
+├── .github/workflows/            # 可选校验 CI
 └── domains/
     ├── 000-computing-information/
     │   ├── overview.md           # 无贴切子领域时的主类兜底卡
@@ -169,7 +172,7 @@ pathfinder/
 # <Field>
 Domain: <所属十大主类之一>
 Use for: <一句话说明本卡服务哪类问题>
-Related: <最多三个跨学科邻接文件 folder/name>
+Related: <一至三个跨学科邻接文件 folder/name>
 
 ## Key ideas
 - **Term**: 一句话讲清含义及其为何关键。
@@ -195,11 +198,14 @@ Related: <最多三个跨学科邻接文件 folder/name>
 3. **只用行业标准名称**：选用从业者真会敲进搜索框的那个词。
 4. **单卡控制在一屏以内（约 350–450 词）**：即使同时串联三张卡片，也给用户手头的任务留出充裕空间。
 
-### 新增子领域的三步
+可选校验：在仓库根目录运行 `python scripts/validate.py`，检查卡片结构、`Related:` 链接与 README 计数。
+
+### 新增子领域的四步
 
 1. 按上方骨架新建 `domains/<folder>/<new-name>.md`。
 2. 把 `<new-name>` 登记到 [`SKILL.md`](SKILL.md) 对应主类行，并在最多三个相邻领域的 `Related:` 中建立连接。
 3. **目录严格停在两层**：单文件过长时在同一主类下拆成两个并列子领域。
+4. 更新 `README.md` 与 `README.zh-CN.md` 的版图表格与计数文案，将新子领域纳入其中。
 
 ---
 
